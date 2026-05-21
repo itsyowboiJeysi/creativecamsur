@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Creative CamSur | Digital Museum</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@1.0.29/bundled/lenis.min.js"></script>
+</head>
+<body class="loading-state">
+
+    <div class="grain-overlay"></div>
+    <div class="woven-pattern"></div>
+    <canvas id="webgl-bg"></canvas>
+    <div class="cursor-glow"></div>
+
+    <div id="loading-screen">
+        <div class="loading-content">
+            <h1 class="logo-text">CamSur</h1>
+            <p class="loading-sub">Awakening the Bicolano Spirit...</p>
+            <div class="loading-bar"><div class="loading-progress"></div></div>
+        </div>
+    </div>
+
+    <nav class="glass-nav">
+        <div class="nav-brand">Creative CamSur</div>
+        <div class="nav-links">
+            <a href="#home" class="nav-link">Lobby</a>
+            <a href="#about" class="nav-link">Heritage</a>
+            <a href="#featured" class="nav-link">Exhibits</a>
+            <a href="#nominate" class="nav-link">Nominate</a>
+        </div>
+        <div class="nav-auth" id="nav-auth-container"></div>
+        <button class="nav-hamburger" id="nav-hamburger" aria-label="Toggle menu">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+    </nav>
+
+    <!-- MOBILE MENU DRAWER -->
+    <div class="mobile-menu" id="mobile-menu">
+        <a href="#home" class="mobile-nav-link">Lobby</a>
+        <a href="#about" class="mobile-nav-link">Heritage</a>
+        <a href="#featured" class="mobile-nav-link">Exhibits</a>
+        <a href="#nominate" class="mobile-nav-link">Nominate</a>
+        <div class="mobile-menu-auth" id="mobile-auth-container"></div>
+    </div>
+
+    <main id="spa-container">
+
+        <!-- HERO -->
+        <section id="home" class="hero-section">
+            <div class="hero-content">
+                <h1 class="cinematic-title">
+                    <span class="title-line">Creative</span>
+                    <span class="title-line gold">CamSur</span>
+                </h1>
+                <p class="hero-subtitle">Celebrating the Art, Music, and Creative Spirit of Bicol</p>
+                <button class="magnetic-btn explore-btn" onclick="document.querySelector('#featured').scrollIntoView({behavior: 'smooth'})">
+                    Enter the Exhibit
+                </button>
+            </div>
+            <div class="hero-cards">
+                <div class="art-card float-card hero-card-1">
+                    <img src="images/nora2.jpg" alt="Tropical Abstract">
+                </div>
+                <div class="art-card float-card hero-card-2">
+                    <img src="images/gwne2.jpg" alt="Weaving Texture">
+                </div>
+            </div>
+        </section>
+
+        <!-- ABOUT -->
+        <section id="about" class="story-section">
+            <div class="story-container">
+                <div class="story-text">
+                    <h2 class="section-title">Rooted in Abaca, <br>Flowing like the Ocean.</h2>
+                    <p>Camarines Sur is not just a landscape of mountains and seas; it is a canvas. Our digital museum archives the soul of Bicolano artistry—from the weavers of our heritage to the contemporary artists pushing global boundaries.</p>
+                    <p>Experience a curation of voices, colors, and rhythms native to our tropical home, honoring icons who have shaped Philippine arts.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- FEATURED GALLERY with SEARCH -->
+        <section id="featured" class="gallery-section">
+            <h2 class="section-title text-center">Featured Creatives</h2>
+
+            <!-- Search Bar -->
+            <div class="search-wrapper">
+                <div class="search-bar-group">
+                    <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+                    </svg>
+                    <input type="text" id="artist-search" placeholder="Search by name, city, or category…" autocomplete="off">
+                    <button class="search-clear" id="search-clear" aria-label="Clear search">✕</button>
+                </div>
+                <p class="search-results-count" id="search-count"></p>
+            </div>
+
+            <!-- Filters -->
+            <div class="filters">
+                <button class="filter-btn active" data-filter="all">All</button>
+                <button class="filter-btn" data-filter="film">Film & Stage</button>
+                <button class="filter-btn" data-filter="music">Music</button>
+                <button class="filter-btn" data-filter="performance">Performance</button>
+            </div>
+
+            <div class="masonry-grid" id="artist-grid"></div>
+        </section>
+
+        <!-- NOMINATE / CONTACT FORM -->
+        <section id="nominate" class="nominate-section">
+            <div class="nominate-inner">
+                <div class="nominate-text">
+                    <p class="accent-text">Shape the Archive</p>
+                    <h2 class="section-title">Nominate a Creative</h2>
+                    <p class="nominate-desc">Know a Bicolano artist, musician, or performer who deserves recognition? Submit their name and story. Our curators review every entry and may feature them in the next exhibit cycle.</p>
+                    <div class="nominate-stat-row">
+                        <div class="nominate-stat"><span class="stat-num">6+</span><span class="stat-label">Artists Featured</span></div>
+                        <div class="nominate-stat"><span class="stat-num">3</span><span class="stat-label">Categories</span></div>
+                        <div class="nominate-stat"><span class="stat-num">∞</span><span class="stat-label">Stories to Tell</span></div>
+                    </div>
+                </div>
+                <div class="nominate-form-wrap">
+                    <form id="nominate-form" class="nominate-form" novalidate>
+                        <div class="input-row">
+                            <div class="input-group">
+                                <input type="text" id="nom-your-name" required placeholder=" ">
+                                <label>Your Name</label>
+                                <div class="border-anim"></div>
+                            </div>
+                            <div class="input-group">
+                                <input type="email" id="nom-email" required placeholder=" ">
+                                <label>Your Email</label>
+                                <div class="border-anim"></div>
+                            </div>
+                        </div>
+                        <div class="input-row">
+                            <div class="input-group">
+                                <input type="text" id="nom-artist" required placeholder=" ">
+                                <label>Artist / Creative Name</label>
+                                <div class="border-anim"></div>
+                            </div>
+                            <div class="input-group select-group">
+                                <select id="nom-category" required>
+                                    <option value="" disabled selected></option>
+                                    <option value="film">Film & Stage</option>
+                                    <option value="music">Music</option>
+                                    <option value="performance">Performance</option>
+                                    <option value="visual">Visual Arts</option>
+                                    <option value="other">Other</option>
+                                </select>
+                                <label class="select-label">Category</label>
+                                <div class="border-anim"></div>
+                            </div>
+                        </div>
+                        <div class="input-group">
+                            <input type="text" id="nom-location" placeholder=" ">
+                            <label>City / Municipality in CamSur</label>
+                            <div class="border-anim"></div>
+                        </div>
+                        <div class="input-group textarea-group">
+                            <textarea id="nom-story" rows="4" required placeholder=" "></textarea>
+                            <label>Tell us their story</label>
+                            <div class="border-anim"></div>
+                        </div>
+                        <div class="form-msg" id="nominate-msg"></div>
+                        <button type="submit" class="magnetic-btn nominate-submit">Submit Nomination</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="museum-footer">
+        <div class="footer-top">
+            <div class="footer-brand">
+                <p class="footer-logo">Creative CamSur</p>
+                <p class="footer-tagline">A digital archive celebrating the arts, music, and creative spirit of Camarines Sur, Philippines.</p>
+                <div class="footer-socials">
+                    <a href="#" class="social-link" aria-label="Facebook">
+                        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+                    </a>
+                    <a href="#" class="social-link" aria-label="Instagram">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                    </a>
+                    <a href="#" class="social-link" aria-label="YouTube">
+                        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46a2.78 2.78 0 0 0-1.95 1.96A29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58A2.78 2.78 0 0 0 3.41 19.6C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 0 0 1.95-1.95A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z"/><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02" fill="var(--midnight-blue)"/></svg>
+                    </a>
+                </div>
+            </div>
+
+            <div class="footer-nav-col">
+                <p class="footer-col-title">Explore</p>
+                <a href="#home" class="footer-link">Lobby</a>
+                <a href="#about" class="footer-link">Heritage</a>
+                <a href="#featured" class="footer-link">Exhibits</a>
+                <a href="#nominate" class="footer-link">Nominate</a>
+            </div>
+
+            <div class="footer-nav-col">
+                <p class="footer-col-title">Categories</p>
+                <a href="#featured" class="footer-link" onclick="filterFromFooter('film')">Film & Stage</a>
+                <a href="#featured" class="footer-link" onclick="filterFromFooter('music')">Music</a>
+                <a href="#featured" class="footer-link" onclick="filterFromFooter('performance')">Performance</a>
+            </div>
+
+            <div class="footer-newsletter-col">
+                <p class="footer-col-title">Stay in the Loop</p>
+                <p class="footer-nl-desc">Get notified when new Bicolano creatives join the archive.</p>
+                <form id="newsletter-form" class="footer-nl-form" novalidate>
+                    <div class="nl-input-wrap">
+                        <input type="email" id="nl-email" placeholder="your@email.com" required>
+                        <button type="submit" class="nl-submit-btn">→</button>
+                    </div>
+                    <div class="form-msg" id="nl-msg"></div>
+                </form>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>© 2025 Creative CamSur Digital Museum. Crafted with pride for Camarines Sur.</p>
+            <p class="footer-made">Made with Love by Frain</p>
+        </div>
+    </footer>
+
+    <!-- PROFILE SPA VIEW -->
+    <div id="profile-view" class="hidden">
+        <button class="back-btn" onclick="closeProfile()">← Back to Exhibit</button>
+        <div class="profile-hero">
+            <div class="profile-gradient-overlay"></div>
+            <img id="profile-bg" src="" alt="Cover">
+            <div class="profile-hero-content">
+                <p id="profile-category" class="accent-text"></p>
+                <h1 id="profile-name" class="cinematic-title"></h1>
+                <p id="profile-location" class="location-text"></p>
+            </div>
+        </div>
+        <div class="profile-body">
+            <div class="profile-bio">
+                <h3>About the Artist</h3>
+                <p id="profile-bio-text"></p>
+            </div>
+            <div class="profile-works">
+                <h3>Legacy & Works</h3>
+                <div class="works-list" id="profile-works-list"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        // Hamburger menu toggle
+        const hamburger = document.getElementById('nav-hamburger');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileAuth = document.getElementById('mobile-auth-container');
+
+        // Sync auth into mobile menu
+        const desktopAuth = document.getElementById('nav-auth-container');
+        if (desktopAuth && mobileAuth) {
+            mobileAuth.innerHTML = desktopAuth.innerHTML;
+        }
+
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('open');
+            mobileMenu.classList.toggle('open');
+            document.body.style.overflow = mobileMenu.classList.contains('open') ? 'hidden' : '';
+        });
+
+        // Close on link click
+        document.querySelectorAll('.mobile-nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                hamburger.classList.remove('open');
+                mobileMenu.classList.remove('open');
+                document.body.style.overflow = '';
+            });
+        });
+    </script>
+</body>
+</html>

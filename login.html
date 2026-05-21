@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enter Museum | Creative CamSur</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="auth-page">
+    <div class="grain-overlay"></div>
+    <div class="cursor-glow"></div>
+
+    <div class="auth-wrapper">
+        <div class="auth-left">
+            <a href="index.html" class="back-link">← Return to Lobby</a>
+            <div class="auth-glass-container">
+                
+                <form id="login-form" class="auth-form active-form">
+                    <h2 class="auth-title">Welcome Back</h2>
+                    <p class="auth-sub">Access your curated Bicolano exhibits.</p>
+                    <div class="input-group">
+                        <input type="email" id="log-email" required placeholder=" ">
+                        <label>Email Address</label>
+                        <div class="border-anim"></div>
+                    </div>
+                    <div class="input-group">
+                        <input type="password" id="log-pass" required placeholder=" ">
+                        <label>Password</label>
+                        <div class="border-anim"></div>
+                    </div>
+                    <div class="form-msg" id="login-msg"></div>
+                    <button type="submit" class="auth-submit magnetic-btn">Enter Exhibit</button>
+                    <p class="auth-switch">New to the museum? <span onclick="toggleAuth('signup')">Secure a Pass</span></p>
+                </form>
+
+                <form id="signup-form" class="auth-form hidden-form">
+                    <h2 class="auth-title">Museum Pass</h2>
+                    <p class="auth-sub">Join the digital archive of Camarines Sur.</p>
+                    <div class="input-group">
+                        <input type="text" id="sign-name" required placeholder=" ">
+                        <label>Display Name</label>
+                        <div class="border-anim"></div>
+                    </div>
+                    <div class="input-group">
+                        <input type="email" id="sign-email" required placeholder=" ">
+                        <label>Email Address</label>
+                        <div class="border-anim"></div>
+                    </div>
+                    <div class="input-group">
+                        <input type="password" id="sign-pass" required placeholder=" ">
+                        <label>Create Password</label>
+                        <div class="border-anim"></div>
+                    </div>
+                    <div class="form-msg" id="signup-msg"></div>
+                    <button type="submit" class="auth-submit magnetic-btn">Register Pass</button>
+                    <p class="auth-switch">Already have a pass? <span onclick="toggleAuth('login')">Enter Here</span></p>
+                </form>
+
+            </div>
+        </div>
+
+        <div class="auth-right">
+            <div class="auth-visual-layer"></div>
+            <div class="auth-floating-art">
+                <div class="art-card auth-card" style="transform: rotate(5deg) translate(-20px, 20px);">
+                    <img src="https://images.unsplash.com/photo-1544928147-79a2dbc1f389?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Weaving">
+                </div>
+            </div>
+            <div class="auth-quote">
+                "Art is the pulse of our heritage." <br><span class="gold">— Creative CamSur</span>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
